@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRATUS — Cloud IaC Security &amp; Threat Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Clean Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHomeBtn" class="brand" type="button" title="Return to Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L3.5 7v6c0 5.05 3.65 9.75 8.5 10.6 4.85-.85 8.5-5.55 8.5-10.6V7L12 2.5z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">STRATUS</span>
+          <span class="brand-sub">Cloud IaC Security &amp; Threat Intelligence</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Primary Views">
+        <button class="nav-tab active" data-view="scan" type="button">New Scan</button>
+        <button class="nav-tab" data-view="overview" type="button" disabled>Overview</button>
+        <button class="nav-tab" data-view="findings" type="button" disabled>
+          Findings <span id="navFindingsBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-tab" data-view="intel" type="button" disabled>Threat Intel</button>
+        <button class="nav-tab" data-view="reports" type="button">Reports</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button" title="Switch theme">
+          <span id="themeIcon">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Scan Context Strip (visible on Overview / Findings / Threat Intel) -->
+  <div id="scanContextBar" class="context-bar hidden">
+    <div class="context-inner">
+      <div class="context-meta">
+        <span class="context-target" id="resTargetName">—</span>
+        <span class="meta-dot">•</span>
+        <span class="mono muted" id="resScanId">—</span>
+        <span class="meta-dot">•</span>
+        <span class="mono muted" id="resFileCount">0 files</span>
+        <span class="meta-dot">•</span>
+        <span class="mono muted" id="resTotalLatency">—</span>
+      </div>
+      <div class="context-actions">
+        <button id="btnQuickConsolidatedPdf" class="btn btn-secondary btn-sm" type="button">Consolidated PDF</button>
+        <button id="btnQuickCtiPdf" class="btn btn-primary btn-sm" type="button">Threat Intel PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: NEW SCAN (HOME) ==================== -->
+    <section id="view-scan" class="page-view active">
+      <div class="home-hero">
+        <h1 class="home-title">Analyze AWS Terraform Infrastructure</h1>
+        <p class="home-subtitle">
+          Independent static policy analysis and semantic ML risk detection, consolidated automatically into MITRE ATT&amp;CK threat intelligence and executive PDF reports.
+        </p>
+      </div>
+
+      <div class="panel scan-card">
+        <div class="scan-card-head">
+          <div class="seg-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="upload" role="tab" type="button">Upload Files / Folder</button>
+            <button class="tab-btn" data-tab="path" role="tab" type="button">Local Path &amp; Demos</button>
+            <button class="tab-btn" data-tab="code" role="tab" type="button">Paste HCL</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Upload -->
+        <div id="tab-upload" class="tab-pane active">
+          <div id="dropZone" class="dropzone">
+            <div class="dropzone-copy">
+              <div class="dropzone-title">Drop <code>.tf</code> files or a <code>.zip</code> project archive</div>
+              <div class="dropzone-sub">Select individual Terraform files or scan an entire local module directory</div>
+            </div>
+            <div class="dropzone-actions">
+              <label class="btn btn-secondary">
+                Select .tf / .zip
+                <input id="fileInput" type="file" multiple accept=".tf,.zip" hidden />
+              </label>
+              <label class="btn btn-secondary">
+                Select Folder
+                <input id="folderInput" type="file" webkitdirectory directory multiple hidden />
+              </label>
+            </div>
+          </div>
+
+          <div id="uploadSelectionBar" class="selection-bar hidden">
+            <span id="uploadSummaryText" class="mono"></span>
+            <div class="selection-actions">
+              <input id="uploadProjectName" type="text" class="text-input" placeholder="Optional project label..." />
+              <button id="runUploadScanBtn" class="btn btn-primary" type="button">Run Analysis</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Local Path & Demos -->
+        <div id="tab-path" class="tab-pane">
+          <div class="path-row">
+            <input id="localPathInput" type="text" class="text-input mono flex-1" placeholder="e.g. D:\Semester Projects\Stratus\samples\insecure_aws_stack" />
+            <button id="runPathScanBtn" class="btn btn-primary" type="button">Scan Path</button>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label">Sample Workspaces:</span>
+            <div id="demoButtons" class="demo-buttons"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Paste HCL -->
+        <div id="tab-code" class="tab-pane">
+          <div class="code-toolbar">
+            <input id="inlineFilenameInput" type="text" class="text-input mono" value="main.tf" />
+            <button id="runCodeScanBtn" class="btn btn-primary" type="button">Analyze Snippet</button>
+          </div>
+          <textarea id="inlineCodeInput" class="code-editor mono" rows="9" placeholder='resource "aws_security_group" "example" { ... }'></textarea>
+        </div>
+
+        <!-- Pipeline Progress Strip -->
+        <div id="pipelineBar" class="pipeline-bar hidden">
+          <div class="pipeline-stages">
+            <div class="stage" id="st-engines"><span class="stage-idx">1</span> Dual-Engine Scan</div>
+            <div class="stage" id="st-consolidate"><span class="stage-idx">2</span> Consolidate</div>
+            <div class="stage" id="st-cti"><span class="stage-idx">3</span> CTI Enrichment</div>
+            <div class="stage" id="st-pdf"><span class="stage-idx">4</span> PDF Reports</div>
+          </div>
+          <div id="latencyStrip" class="latency-strip mono"></div>
+        </div>
+        <div id="scanErrorBox" class="error-box hidden"></div>
+      </div>
+
+      <!-- Subtle Quick-Resume Strip on Home -->
+      <div id="homeRecentWrap" class="home-recent hidden">
+        <div class="home-recent-head">
+          <span class="section-eyebrow">Recent Scans</span>
+          <button id="btnViewAllReports" class="link-btn" type="button">View all in Reports &rarr;</button>
+        </div>
+        <div id="homeRecentList" class="recent-cards"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: OVERVIEW ==================== -->
+    <section id="view-overview" class="page-view">
+      <div class="grid-3">
+        <!-- Card 1: Composite Risk Posture -->
+        <div class="panel kpi-posture">
+          <div class="card-label">Executive Risk Posture</div>
+          <div class="posture-body">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 120 120" class="gauge-svg">
+                <circle class="gauge-track" cx="60" cy="60" r="50" />
+                <circle id="gaugeArc" class="gauge-arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+              </svg>
+              <div class="gauge-center">
+                <div id="riskScoreVal" class="gauge-num">0</div>
+                <div class="gauge-sub">/ 100</div>
+              </div>
+            </div>
+            <div class="posture-info">
+              <span id="postureBadge" class="badge badge-healthy">HEALTHY</span>
+              <p id="execNarrative" class="narrative-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Dual-Engine Coverage -->
+        <div class="panel">
+          <div class="card-label">Dual-Engine Coverage</div>
+          <div class="engine-metrics">
+            <div class="em-box em-corr">
+              <div class="em-num" id="cntCorroborated">0</div>
+              <div class="em-lbl">Corroborated</div>
+            </div>
+            <div class="em-box em-ckv">
+              <div class="em-num" id="cntCheckovOnly">0</div>
+              <div class="em-lbl">Checkov Only</div>
+            </div>
+            <div class="em-box em-ai">
+              <div class="em-num" id="cntAiOnly">0</div>
+              <div class="em-lbl">AI Only (File)</div>
+            </div>
+          </div>
+          <div class="overlap-bar" id="overlapBar"></div>
+          <div class="engine-foot mono" id="engineFootStats"></div>
+        </div>
+
+        <!-- Card 3: 6-Category Breakdown -->
+        <div class="panel">
+          <div class="card-label">6-Category Risk Breakdown</div>
+          <div id="categoryBars" class="cat-bars"></div>
+        </div>
+      </div>
+
+      <!-- Execution Telemetry & Quick Navigation -->
+      <div class="grid-2 overview-lower">
+        <div class="panel">
+          <div class="card-label">Execution Telemetry</div>
+          <div id="overviewTelemetry" class="telemetry-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="card-label">Next Actions</div>
+          <div class="quick-nav-grid">
+            <button class="quick-nav-card" data-jump="findings" type="button">
+              <span class="qn-title">Inspect Findings Register</span>
+              <span class="qn-sub" id="qnFindingsSub">Review every finding with line-level &amp; AI confidence</span>
+            </button>
+            <button class="quick-nav-card" data-jump="intel" type="button">
+              <span class="qn-title">Explore Threat Intelligence</span>
+              <span class="qn-sub" id="qnIntelSub">MITRE ATT&amp;CK techniques, attack paths &amp; HCL fixes</span>
+            </button>
+            <button class="quick-nav-card" data-jump="reports" type="button">
+              <span class="qn-title">Export Executive Reports</span>
+              <span class="qn-sub">Preview &amp; download Consolidated JSON/PDF and CTI PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FINDINGS ==================== -->
+    <section id="view-findings" class="page-view">
+      <div class="panel">
+        <div class="view-head">
+          <div>
+            <h2 class="panel-title">Findings Register</h2>
+            <p class="panel-desc">Click any finding row to inspect MITRE ATT&amp;CK context, kill-chain scenario, and Terraform remediation.</p>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" class="text-input" placeholder="Search file, rule ID, resource, MITRE..." />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-lbl">Source</span>
+            <button class="chip active" data-filter-source="ALL" type="button">All</button>
+            <button class="chip" data-filter-source="BOTH_CORROBORATED" type="button">Corroborated</button>
+            <button class="chip" data-filter-source="CHECKOV_ONLY" type="button">Checkov Only</button>
+            <button class="chip" data-filter-source="AI_ONLY" type="button">AI Only</button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-lbl">Severity</span>
+            <button class="chip active" data-filter-sev="ALL" type="button">All</button>
+            <button class="chip" data-filter-sev="CRITICAL" type="button">Critical</button>
+            <button class="chip" data-filter-sev="HIGH" type="button">High</button>
+            <button class="chip" data-filter-sev="MEDIUM" type="button">Medium</button>
+            <button class="chip" data-filter-sev="LOW" type="button">Low</button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-lbl">Category</span>
+            <select id="categoryFilterSelect" class="select-input select-sm">
+              <option value="ALL">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:68px">Risk</th>
+                <th style="width:136px">Source</th>
+                <th style="width:90px">Severity</th>
+                <th style="width:165px">File &amp; Scope</th>
+                <th>Finding &amp; Resource</th>
+                <th style="width:160px">Category</th>
+                <th style="width:105px">AI Conf.</th>
+                <th style="width:128px">MITRE</th>
+              </tr>
+            </thead>
+            <tbody id="findingsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: THREAT INTEL ==================== -->
+    <section id="view-intel" class="page-view">
+      <div class="panel">
+        <div class="view-head">
+          <div>
+            <h2 class="panel-title">Cyber Threat Intelligence</h2>
+            <p class="panel-desc">Offline AWS threat mapping across MITRE ATT&amp;CK Cloud, CIS Foundations, CWE, and actionable HCL remediations.</p>
+          </div>
+          <div class="seg-tabs" role="tablist">
+            <button class="ws-tab active" data-ws="mitre" type="button">MITRE ATT&amp;CK (<span id="tabMitreCount">0</span>)</button>
+            <button class="ws-tab" data-ws="briefings" type="button">Attack Scenarios (<span id="tabBriefingsCount">0</span>)</button>
+            <button class="ws-tab" data-ws="compliance" type="button">CIS AWS &amp; CWE</button>
+          </div>
+        </div>
+
+        <div id="ws-mitre" class="ws-pane active">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:110px">Technique</th>
+                  <th>Name &amp; Adversary Behavior</th>
+                  <th style="width:175px">Tactic</th>
+                  <th style="width:175px">Categories</th>
+                  <th style="width:105px">Hits</th>
+                  <th style="width:88px">Peak Risk</th>
+                </tr>
+              </thead>
+              <tbody id="mitreTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="ws-briefings" class="ws-pane">
+          <div id="briefingsGrid" class="briefings-grid"></div>
+        </div>
+
+        <div id="ws-compliance" class="ws-pane">
+          <div class="grid-2">
+            <div>
+              <h3 class="sub-heading">CIS AWS Foundations Benchmark</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th style="width:92px">Control</th><th>Requirement</th><th style="width:60px">Hits</th></tr>
+                  </thead>
+                  <tbody id="cisTbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 class="sub-heading">CWE Weakness Mapping</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th style="width:92px">CWE ID</th><th>Weakness Name</th><th style="width:60px">Hits</th></tr>
+                  </thead>
+                  <tbody id="cweTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: REPORTS & HISTORY ==================== -->
+    <section id="view-reports" class="page-view">
+      <div id="activeArtifactsPanel" class="panel hidden">
+        <div class="view-head">
+          <div>
+            <h2 class="panel-title">Current Scan Deliverables</h2>
+            <p class="panel-desc" id="reportsActiveMeta">Preview or download structured JSON and executive PDF reports.</p>
+          </div>
+        </div>
+        <div class="artifact-grid">
+          <div class="artifact-card">
+            <div class="artifact-tag tag-indigo">Machine-Readable</div>
+            <div class="artifact-title">Consolidated Security JSON</div>
+            <div class="artifact-desc">Unified Checkov + CodeBERT findings with corroboration tags and file-level probability vectors.</div>
+            <div class="artifact-actions">
+              <button id="btnPreviewConsolidatedJson" class="btn btn-secondary btn-sm" type="button">Preview</button>
+              <a id="dlConsolidatedJson" class="btn btn-ghost btn-sm" href="#" download>Download</a>
+            </div>
+          </div>
+          <div class="artifact-card">
+            <div class="artifact-tag tag-amber">Technical Report</div>
+            <div class="artifact-title">Consolidated Security PDF</div>
+            <div class="artifact-desc">Dual-engine coverage summary, execution latency breakdown, and complete file-level findings register.</div>
+            <div class="artifact-actions">
+              <button id="btnPreviewConsolidatedPdf" class="btn btn-secondary btn-sm" type="button">Preview</button>
+              <a id="dlConsolidatedPdf" class="btn btn-ghost btn-sm" href="#" download>Download</a>
+            </div>
+          </div>
+          <div class="artifact-card artifact-featured">
+            <div class="artifact-tag tag-teal">Executive Deliverable</div>
+            <div class="artifact-title">Final Threat Intelligence PDF</div>
+            <div class="artifact-desc">Risk posture, MITRE ATT&amp;CK Cloud matrix, CIS/CWE compliance, kill-chain scenarios, and HCL fixes.</div>
+            <div class="artifact-actions">
+              <button id="btnPreviewCtiPdf" class="btn btn-primary btn-sm" type="button">Preview PDF</button>
+              <a id="dlCtiPdf" class="btn btn-secondary btn-sm" href="#" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="view-head">
+          <div>
+            <h2 class="panel-title">Scan History</h2>
+            <p class="panel-desc">Click any previous scan to reopen its Overview, Findings, Threat Intelligence, and PDF deliverables.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th style="width:155px">Scan ID</th>
+                <th style="width:110px">Posture</th>
+                <th style="width:85px">Risk</th>
+                <th style="width:95px">Findings</th>
+                <th style="width:175px">Timestamp (UTC)</th>
+                <th style="width:90px"></th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Threat Intelligence & Remediation Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+  <aside id="ctiDrawer" class="drawer hidden" aria-label="Finding Threat Intelligence Details">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerBadges" class="drawer-badges"></div>
+        <h3 id="drawerTitle" class="drawer-title">Finding Details</h3>
+        <div id="drawerSub" class="drawer-sub mono"></div>
+      </div>
+      <button id="closeDrawerBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Close drawer">Close</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- PDF / JSON Preview Modal -->
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="modalTitle" class="modal-title">Report Preview</div>
+        <div class="modal-actions">
+          <a id="modalDownloadBtn" class="btn btn-primary btn-sm" href="#" download>Download File</a>
+          <button id="closeModalBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" class="pdf-frame hidden" title="PDF Preview"></iframe>
+        <pre id="jsonPre" class="json-pre mono hidden"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

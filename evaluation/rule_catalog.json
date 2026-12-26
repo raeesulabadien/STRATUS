@@ -1,0 +1,478 @@
+{
+  "AVD-AWS-0001": {
+    "sample_issue": "Access logging is not configured.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0002": {
+    "sample_issue": "Cache data is not encrypted.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0003": {
+    "sample_issue": "X-Ray tracing is not enabled,",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0004": {
+    "sample_issue": "Authorization is not enabled for this method.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0005": {
+    "sample_issue": "Domain name is configured with an outdated TLS policy.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0006": {
+    "sample_issue": "Database does not have encryption configured.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0007": {
+    "sample_issue": "The workgroup configuration is not enforced.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0008": {
+    "sample_issue": "Root block device is not encrypted.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0009": {
+    "sample_issue": "Launch configuration associates public IP address.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0010": {
+    "sample_issue": "Distribution does not have logging enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0011": {
+    "sample_issue": "Distribution does not utilise a WAF.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0012": {
+    "sample_issue": "Distribution allows unencrypted communications.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0013": {
+    "sample_issue": "Distribution allows unencrypted communications.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0014": {
+    "sample_issue": "Trail is not enabled across all regions.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0015": {
+    "sample_issue": "Trail is not encrypted.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0016": {
+    "sample_issue": "Trail does not have log validation enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0017": {
+    "sample_issue": "Log group is not encrypted.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0018": {
+    "sample_issue": "Encryption is not enabled for project artifacts.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0019": {
+    "sample_issue": "Configuration aggregation is not set to source from all regions.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0020": {
+    "sample_issue": "Neither CloudWatch audit nor profiler log exports are enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0021": {
+    "sample_issue": "Cluster storage does not have encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0022": {
+    "sample_issue": "Instance encryption does not use a customer-managed KMS key.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0023": {
+    "sample_issue": "Table encryption is not enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0024": {
+    "sample_issue": "Point-in-time recovery is not enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0025": {
+    "sample_issue": "Table encryption does not use a customer-managed KMS key.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0026": {
+    "sample_issue": "EBS volume is not encrypted.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0027": {
+    "sample_issue": "EBS volume does not use a customer-managed KMS key.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0028": {
+    "sample_issue": "Instance does not require IMDS access to require a token",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0029": {
+    "sample_issue": "Sensitive data found in instance user data: Password literal text",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0030": {
+    "sample_issue": "Image scanning is not enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0031": {
+    "sample_issue": "Repository tags are mutable.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0032": {
+    "sample_issue": "Policy provides public access to the ECR repository.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0033": {
+    "sample_issue": "Repository is not encrypted using KMS.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0034": {
+    "sample_issue": "Cluster does not have container insights enabled.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0035": {
+    "sample_issue": "Task definition includes a volume which does not have in-transit-encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0036": {
+    "sample_issue": "Container definition contains a potentially sensitive environment variable 'MYSQL_ROOT_PASSWORD':",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0037": {
+    "sample_issue": "File system is not encrypted.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0038": {
+    "sample_issue": "Control plane scheduler logging is not enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0039": {
+    "sample_issue": "Cluster does not have secret encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0040": {
+    "sample_issue": "Public cluster access is enabled.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0041": {
+    "sample_issue": "Cluster allows access from a public CIDR: 0.0.0.0/0.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0042": {
+    "sample_issue": "Domain audit logging is not enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0043": {
+    "sample_issue": "Domain does not have in-transit encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0045": {
+    "sample_issue": "Replication group does not have at-rest encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0046": {
+    "sample_issue": "Domain does not enforce HTTPS.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0047": {
+    "sample_issue": "Listener uses an outdated TLS policy.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0048": {
+    "sample_issue": "Domain does not have at-rest encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0050": {
+    "sample_issue": "Cluster snapshot retention is not enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0051": {
+    "sample_issue": "Replication group does not have transit encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0052": {
+    "sample_issue": "Application load balancer is not set to drop invalid headers.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0053": {
+    "sample_issue": "Load balancer is exposed publicly.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0054": {
+    "sample_issue": "Listener for application load balancer does not use HTTPS.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0056": {
+    "sample_issue": "Password policy allows reuse of recent passwords.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0057": {
+    "sample_issue": "IAM policy document uses sensitive action 'logs:CreateLogGroup' on wildcarded resource '*'",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0058": {
+    "sample_issue": "Password policy does not require lowercase characters.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0059": {
+    "sample_issue": "Password policy does not require numbers.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0060": {
+    "sample_issue": "Password policy does not require symbols.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0061": {
+    "sample_issue": "Password policy does not require uppercase characters.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0062": {
+    "sample_issue": "Password policy allows a maximum password age of greater than 90 days.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0063": {
+    "sample_issue": "Password policy has a minimum password length of less than 14 characters.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0064": {
+    "sample_issue": "Stream does not use KMS encryption.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0065": {
+    "sample_issue": "Key does not have rotation enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0066": {
+    "sample_issue": "Function does not have tracing enabled.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0067": {
+    "sample_issue": "Lambda permission lacks source ARN for *.amazonaws.com principal.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0070": {
+    "sample_issue": "Broker does not have audit logging enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0071": {
+    "sample_issue": "Broker does not have general logging enabled.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0072": {
+    "sample_issue": "Broker has public access enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0073": {
+    "sample_issue": "Cluster allows plaintext communication.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0074": {
+    "sample_issue": "Cluster does not ship logs to any service.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0075": {
+    "sample_issue": "Cluster does not have audit logging enabled.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0076": {
+    "sample_issue": "Cluster does not have storage encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0077": {
+    "sample_issue": "Instance has very low backup retention period.",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0078": {
+    "sample_issue": "Instance has performance insights enabled without encryption.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0079": {
+    "sample_issue": "Cluster does not specify a customer managed key for storage encryption.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0080": {
+    "sample_issue": "Instance does not have storage encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0081": {
+    "sample_issue": "Classic resources should not be used.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0082": {
+    "sample_issue": "Instance is exposed publicly.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0084": {
+    "sample_issue": "Cluster does not have encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0086": {
+    "sample_issue": "No public access block so not blocking public acls",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0087": {
+    "sample_issue": "No public access block so not blocking public policies",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0088": {
+    "sample_issue": "Bucket does not have encryption enabled",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0089": {
+    "sample_issue": "Bucket does not have logging enabled",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0090": {
+    "sample_issue": "Bucket does not have versioning enabled",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0091": {
+    "sample_issue": "No public access block so not ignoring public acls",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0092": {
+    "sample_issue": "Bucket has a public ACL: 'public-read'.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0093": {
+    "sample_issue": "No public access block so not restricting public buckets",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0094": {
+    "sample_issue": "Bucket does not have a corresponding public access block.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0095": {
+    "sample_issue": "Topic does not have encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0096": {
+    "sample_issue": "Queue is not encrypted",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0097": {
+    "sample_issue": "Queue policy does not restrict actions to a known set.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0098": {
+    "sample_issue": "Secret explicitly uses the default key.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0099": {
+    "sample_issue": "Security group explicitly uses the default description.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0101": {
+    "sample_issue": "Default VPC is used.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0102": {
+    "sample_issue": "Network ACL rule allows access using ALL ports.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0104": {
+    "sample_issue": "Security group rule allows egress to multiple public internet addresses.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0105": {
+    "sample_issue": "Network ACL rule allows ingress from public internet.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0107": {
+    "sample_issue": "Security group rule allows ingress from public internet.",
+    "severity": "CRITICAL"
+  },
+  "AVD-AWS-0123": {
+    "sample_issue": "Multi-Factor authentication is not enforced for group",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0124": {
+    "sample_issue": "Security group rule does not have a description.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0126": {
+    "sample_issue": "Domain does not have a secure TLS policy.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0127": {
+    "sample_issue": "Cluster is deployed outside of a VPC.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0128": {
+    "sample_issue": "Cluster does not encrypt data with a customer managed key.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0130": {
+    "sample_issue": "Launch configuration does not require IMDS access to require a token",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0131": {
+    "sample_issue": "Root block device is not encrypted.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0132": {
+    "sample_issue": "Bucket does not encrypt data with a customer managed key.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0133": {
+    "sample_issue": "Instance does not have performance insights enabled.",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0135": {
+    "sample_issue": "Queue is not encrypted with a customer managed key.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0136": {
+    "sample_issue": "Topic encryption does not use a customer managed key.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0138": {
+    "sample_issue": "EMR cluster does not have in-transit encryption enabled.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0143": {
+    "sample_issue": "One or more policies are attached directly to a user",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0162": {
+    "sample_issue": "Trail does not have CloudWatch logging configured",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0163": {
+    "sample_issue": "Trail S3 bucket does not have logging enabled",
+    "severity": "LOW"
+  },
+  "AVD-AWS-0164": {
+    "sample_issue": "Subnet associates public IP address.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0176": {
+    "sample_issue": "Instance does not have IAM Authentication enabled",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0177": {
+    "sample_issue": "Instance does not have Deletion Protection enabled",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0178": {
+    "sample_issue": "VPC Flow Logs is not enabled for VPC",
+    "severity": "MEDIUM"
+  },
+  "AVD-AWS-0179": {
+    "sample_issue": "The cluster is not encrypted at rest.",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0180": {
+    "sample_issue": "Instance has Public Access enabled",
+    "severity": "HIGH"
+  },
+  "AVD-AWS-0190": {
+    "sample_issue": "Cache data is not enabled.",
+    "severity": "LOW"
+  }
+}

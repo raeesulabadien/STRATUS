@@ -1,0 +1,38 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Large Model Weights & Archives (>100 MB exceeds GitHub file limit)
+# Host model.safetensors on Hugging Face Hub or GitHub Releases
+models/final/model.safetensors
+models/final/tokenizer.json
+models/checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.zip
+
+# Large Processed Datasets (>100 MB)
+dataset/raw/
+dataset/processed/
+dataset/processed_v2/
+*.jsonl
+
+# Runtime Scan Reports & Backups
+reports/
+deliverables/backup_before_refinement/
+.tmp_scans/
+
+# Legacy untitled notebook copy
+STRATUS_AI_Development
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+{
+  "sample_size": 50,
+  "both_flagged": 30,
+  "checkov_only": 7,
+  "ai_only": 0,
+  "neither_flagged": 13
+}
